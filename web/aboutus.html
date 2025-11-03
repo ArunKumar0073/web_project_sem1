@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Full Screen Video with Image Below</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body, html {
+      width: 100%;
+      height: 100%;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Full-screen video section */
+    .video-section {
+      width: 100%;
+      height: 100vh; /* full screen height */
+      overflow: hidden;
+      position: relative;
+    }
+
+    .video-section video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Full-width image below video */
+    .image-section {
+      width: 100%;
+      height: 100vh; /* also full screen height */
+    }
+
+    .image-section img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+.image-section2 img{
+     width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      border-radius: 10px;
+}
+     .design-philosophy-container {
+            display: flex;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px auto;
+            max-width: 800px;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .design-philosophy-image {
+            flex: 1;
+            background-color: black;
+            border-radius: 10px;
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-size: 24px;
+            font-weight: bold;
+            text-align: right;
+        }
+
+        .design-philosophy-content {
+            flex: 1;
+            padding: 10px;
+            border-radius: 10px;
+            height: 220px;
+        }
+
+        .design-philosophy-content h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .contact-us-button {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #fff;
+            color: #333;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 1px;
+            cursor: pointer;
+        }
+
+        .contact-us-button:hover {
+            background-color: #f0f0f0;
+        }
+        footer {
+  background: #f1f1f1;
+  padding: 40px 28px;
+  border-top: 1px solid rgba(0,0,0,0.05);
+}
+
+.footer-container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 30px;
+}
+
+/* .footer-about h3 {
+  margin: 0 0 10px;
+  
+} */
+
+.footer-about p {
+  /* color: var(--muted); */
+  line-height: 1.5;
+}
+.footer-links{
+  margin-left: 70px;
+}
+
+.footer-links h4,
+.footer-contact h4,
+.footer-social h4 {
+  margin-bottom: 12px;
+  color: #222;
+  font-size: 16px;
+}
+
+.footer-links ul,
+.footer-contact ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-links ul li,
+.footer-contact ul li {
+  margin-bottom: 8px;
+}
+
+.footer-links a {
+  text-decoration: none;
+  color: var(--muted);
+  font-size: 14px;
+}
+.footer-links a:hover {
+  color: #1f6feb;
+}
+
+.social-icons {
+  display: flex;
+  gap: 12px;
+  font-size: 20px;
+  
+  
+}
+
+.footer-bottom {
+  margin-top: 30px;
+  text-align: center;
+  border-top: 1px solid rgba(0,0,0,0.07);
+  padding-top: 14px;
+}
+
+.footer-bottom p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+/* Responsive Styles */
+@media (max-width: 1024px) {
+  .design-philosophy-container {
+    flex-direction: column;
+    padding: 20px;
+    text-align: center;
+  }
+
+  .design-philosophy-image,
+  .design-philosophy-content {
+    width: 100%;
+    height: auto;
+  }
+
+  .design-philosophy-image {
+    font-size: 20px;
+    padding: 10px;
+  }
+
+  .design-philosophy-content h3 {
+    font-size: 16px;
+  }
+
+  .contact-us-button {
+    width: 100%;
+    margin-top: 10px;
+  }
+
+  .footer-container {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    text-align: center;
+  }
+
+  .footer-links,
+  .footer-contact,
+  .footer-social {
+    margin: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .video-section,
+  .image-section,
+  .image-section2 {
+    height: auto;
+  }
+
+  .video-section video,
+  .image-section img,
+  .image-section2 img {
+    height: auto;
+    max-height: 100vh;
+  }
+
+  .footer-container {
+    grid-template-columns: 1fr;
+  }
+
+  .social-icons {
+    justify-content: center;
+  }
+
+  .footer-about h2 {
+    font-size: 18px;
+  }
+
+  .footer-about p,
+  .footer-links a,
+  .footer-contact ul li,
+  .footer-bottom p {
+    font-size: 14px;
+  }
+}
+
+  </style>
+</head>
+<body>
+
+  <!-- Full screen video -->
+  <div class="video-section">
+    <video autoplay muted loop playsinline>
+      <source src="ajiovideo2.mp4" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+  </div>
+
+  <!-- Image below video -->
+  <div class="image-section">
+    <img src="rakesh profile.jpg" alt="Full Width Image">
+  </div>
+    <div class="image-section2">
+    <img src="mission.jpg" alt="Full Width Image">
+  </div>
+
+  <div class="design-philosophy-container">
+        <div class="design-philosophy-image">
+            Design Philosophy
+        </div>
+        <div class="design-philosophy-content">
+            <p>
+                My design philosophy is purposeful, adaptable, and human-centered solutions with a strong focus on sustainability, efficient material use, and repurposing. My approach emphasizes creating products that are not only aesthetically pleasing but also highly functional in real-world scenarios. Driven by self-motivation, I strive to create innovative and meaningful designs that evolve with user needs.
+            </p>
+            <a href="https://drive.google.com/file/d/11zkhV0uS_DFJdwPC4RpbCSdNwwQq1w2M/view?usp=sharing" class="contact-us-button">Resume</a>
+        </div>
+    </div><br>
+        <div class="image-section2">
+    <img src="design jorney.jpg" alt="Full Width Image">
+  </div>
+<br>
+<!-- footer wala part  -->
+
+
+<footer>
+  <div class="footer-container">
+    <div class="footer-about">
+      <h2>Let's Work Together</h2><br>
+      <h3>Services</h3><br>
+      <p>Residential Design commercial projects design consultation project Management Furniture Curation</p>
+    </div>
+
+    <div class="footer-links">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="collection.html">Collections</a></li>
+        <li><a href="work.html">Work</a></li>
+        <li><a href="service.html">Services</a></li>
+        <li><a href="aboutus.html">About Us</a></li>
+        <li><a href="#footer">Contact</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-contact">
+      <h4>Contact</h4>
+      <ul>
+        <li>Email: ram25965@gmail.com</li>
+        <li>Phone: +91 8340259655</li>
+        <li>Address: NIFT patna</li>
+      </ul>
+    </div>
+
+    <div class="footer-social">
+      <h4>Follow Us</h4>
+      <div class="social-icons">
+        <a href="https://www.facebook.com/share/1AKPioa1jm/?mibextid=wwXIfr"><i class="fab fa-facebook"></i></a>
+        <a href="https://www.instagram.com/hum_rakesh_?igsh=NG9qdXFxZmhvaGN0&utm_source=qr"><i class="fab fa-instagram"></i></a>
+        <a href="https://www.linkedin.com/in/rakesh-kumar-mandal-45a465316?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app"><i class="fab fa-linkedin"></i></a>
+        <a href="https://www.behance.net/rakeshmandal39"><i class="fab fa-behance"></i></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2025 Signature Collections. All Rights Reserved.<br><br>Rakesh Kumar</p>
+  </div>
+</footer>
+</body>
+</html>
